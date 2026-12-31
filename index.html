@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* layout: plain red masthead, then one 920px reading column: two tier cards, five numbered stages each split Marc / Organization */
-:root{--bg:#fbf8f5;--card:#ffffff;--fg:#1a1d22;--mut:#5c6370;--red:#c41230;--soft:#fbeceb;--line:#ebe3dc;--onred:#fff8f6;--ink:#15171b;
+:root{--bg:#fbf8f5;--card:#ffffff;--fg:#1a1d22;--mut:#5c6370;--red:#c41230;--soft:#fbeceb;--line:#ebe3dc;--onred:#fff8f6;--ink:#15171b;--gold:#f2a93b;
  --display:Fraunces,Georgia,serif;--body:Inter,system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121418;--card:#1b1f25;--fg:#ece8e3;--mut:#a3aab5;--red:#ff5a6a;--soft:#2b1b1e;--line:#2c3139;--onred:#fff8f6;--ink:#0b0c0e;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#121418;--card:#1b1f25;--fg:#ece8e3;--mut:#a3aab5;--red:#ff5a6a;--soft:#2b1b1e;--line:#2c3139;--onred:#fff8f6;--ink:#0b0c0e;color-scheme:dark}
@@ -27,7 +27,7 @@ img{max-width:100%}
 .wrap{max-width:920px;margin:0 auto;padding-inline:20px}
 h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
 .kicker{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-.mast{background:linear-gradient(90deg,#6e0818 0%,#a50f29 60%,#b3112c 100%);color:var(--onred);padding-block:28px 52px}
+.mast{background:radial-gradient(ellipse 55% 130% at 100% 110%,rgba(255,176,84,.6),rgba(255,176,84,0) 62%),linear-gradient(90deg,#7d0b1e 0%,#b3112c 60%,#d2333c 100%);color:var(--onred);padding-block:28px 52px}
 .brands{display:flex;align-items:center;gap:14px}
 .brands .logo{height:38px;width:auto;display:block}
 .brands .x{opacity:.6}
@@ -64,20 +64,37 @@ h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:700;margin:.3em 0 .4em}
 .split h4{margin:0 0 4px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .split p{margin:0;font-size:.95rem}
 .stage .body>p.keep{max-width:none;color:var(--fg);margin:12px 0 0}
+p.keep{position:relative;padding-left:48px}
+.keep::before{content:"\2713";position:absolute;left:13px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#3a2500;display:grid;place-items:center;font-weight:800;font-size:.8rem}
 .keep{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:600;font-size:.96rem}
 .keep span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:2px}
-.path{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.path{--p:0;list-style:none;margin:22px 0 0;padding:12px 0 10px;display:grid;grid-template-columns:repeat(5,1fr);position:sticky;top:0;z-index:5;background:var(--bg)}
+.path::before,.path::after{content:"";position:absolute;top:35px;left:10%;height:3px;border-radius:3px}
+.path::before{width:80%;background:var(--line)}
+.path::after{width:calc(80% * var(--p));background:linear-gradient(90deg,var(--red),var(--gold));transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .path li{position:relative;min-width:0}
-.path li+li::before{content:"";position:absolute;top:23px;right:50%;width:100%;height:2px;background:var(--line)}
-.path li+li::before{z-index:0}
 .path a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--fg)}
-.path b{width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center;font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;box-shadow:0 0 0 5px var(--bg);transition:transform .2s ease}
+.path li.cur b{box-shadow:0 0 0 5px var(--bg),0 0 0 8px var(--gold)}
+.path b{width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center;font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;box-shadow:0 0 0 5px var(--bg);transition:transform .2s ease,box-shadow .3s ease}
 .path a:hover b{transform:scale(1.08)}
 .path a:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:10px}
 .path span{font-size:.86rem;font-weight:600;text-align:center}
-.stage{position:relative;scroll-margin-top:16px}
+.stage{position:relative;scroll-margin-top:112px}
 .ico{grid-column:1;grid-row:2;align-self:start;width:44px;height:44px;padding:9px;border-radius:12px;background:var(--soft);color:var(--red)}
-.tier{position:relative}
+.tier{position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.tier:hover,.stage:hover{transform:translateY(-3px);box-shadow:0 18px 40px -28px rgba(120,20,30,.55)}
+.stage{transition:transform .25s ease,box-shadow .25s ease}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
+ @keyframes rise{from{opacity:.4;transform:translateY(16px)}to{opacity:1;transform:none}}
+ .js .path b{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.15s + var(--i)*.09s)}
+ .rv{opacity:.4;transform:translateY(16px)}
+ .rv.in{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+ .stage.rv .keep::before{transform:scale(0)}
+ .stage.rv.in .keep::before{animation:pop .5s cubic-bezier(.3,1.5,.5,1) .45s both}
+ .stage.rv.in .ico{animation:pop .5s cubic-bezier(.3,1.5,.5,1) .15s both}
+}
+@media (prefers-reduced-motion:reduce){.tier,.stage,.path::after{transition:none}}
 .tico{position:absolute;top:20px;right:20px;width:42px;height:42px;padding:8px;border-radius:12px;background:var(--soft);color:var(--red)}
 @media (prefers-reduced-motion:reduce){.path b{transition:none}}
 html{scroll-behavior:smooth}
@@ -86,7 +103,7 @@ html{scroll-behavior:smooth}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
 .how h3{font-size:1.05rem;margin-bottom:6px}
 .how p{margin:0;color:var(--mut);font-size:.95rem}
-.next{margin-top:56px;background:var(--ink);color:#f6f1ec;border-radius:20px;padding:34px 30px}
+.next{margin-top:56px;background:radial-gradient(circle at 100% 0%,rgba(255,176,84,.95),rgba(255,176,84,0) 46%),linear-gradient(120deg,#8f0d23,#c41230 70%,#d2333c);color:#f6f1ec;border-radius:20px;padding:34px 30px}
 .next h2{margin-top:0;color:#f6f1ec}
 .next p{margin:0;max-width:40em;opacity:.9}
 footer{color:var(--mut);font-size:.86rem;padding-block:30px 52px;text-align:center}
@@ -96,7 +113,8 @@ footer{color:var(--mut);font-size:.86rem;padding-block:30px 52px;text-align:cent
  .stage .body{grid-column:1}
  .ico{grid-column:auto;grid-row:auto;position:absolute;top:16px;right:16px;width:38px;height:38px;padding:8px}
  .stage h3{padding-right:46px}
- .path span{font-size:.7rem}.path b{width:40px;height:40px;font-size:.95rem}.path li+li::before{top:19px}
+ .path span{font-size:.7rem}.path b{width:40px;height:40px;font-size:.95rem}.path::before,.path::after{top:31px}
+ .stage{scroll-margin-top:100px}
  .brands .logo{height:26px}.ge{width:56px;height:56px}.ge b{font-size:22px}.ge span{font-size:5.6px;margin-top:5px}
 }
 </style></head><body>
@@ -148,7 +166,7 @@ footer{color:var(--mut);font-size:.86rem;padding-block:30px 52px;text-align:cent
 <div class="kicker">The curriculum</div>
 <h2>Five stages</h2>
 <p class="sub">Each stage ends with something written that OneFamily keeps. The pace is set together.</p>
-<ol class="path" aria-label="The five stages"><li><a href="#stage-1"><b>01</b><span>Processes</span></a></li><li><a href="#stage-2"><b>02</b><span>AI fit</span></a></li><li><a href="#stage-3"><b>03</b><span>Tools</span></a></li><li><a href="#stage-4"><b>04</b><span>Workshops</span></a></li><li><a href="#stage-5"><b>05</b><span>Workflows</span></a></li></ol>
+<ol class="path" aria-label="The five stages"><li style="--i:0"><a href="#stage-1"><b>01</b><span>Processes</span></a></li><li style="--i:1"><a href="#stage-2"><b>02</b><span>AI fit</span></a></li><li style="--i:2"><a href="#stage-3"><b>03</b><span>Tools</span></a></li><li style="--i:3"><a href="#stage-4"><b>04</b><span>Workshops</span></a></li><li style="--i:4"><a href="#stage-5"><b>05</b><span>Workflows</span></a></li></ol>
 <div class="stages">
 
 <article class="stage" id="stage-1">
@@ -226,4 +244,18 @@ footer{color:var(--mut);font-size:.86rem;padding-block:30px 52px;text-align:cent
 
 <footer>Growth Element · Zorba Grashin &amp; Etan Efrati · Curriculum proposal for OneFamily, for discussion</footer>
 </main>
+<script>
+(function(){
+ document.documentElement.classList.add('js');
+ var path=document.querySelector('.path'),lis=path.querySelectorAll('li'),stages=document.querySelectorAll('.stage');
+ if('IntersectionObserver' in window){
+  var vh=innerHeight,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.stage,.tier,.how>div,.next').forEach(function(el){if(el.getBoundingClientRect().top>vh*0.92){el.classList.add('rv');io.observe(el)}});
+ }
+ var tick=false;
+ function upd(){tick=false;var k=0,line=innerHeight*0.55;stages.forEach(function(s,i){if(s.getBoundingClientRect().top<line)k=i+1});
+  path.style.setProperty('--p',k?(k-1)/4:0);lis.forEach(function(li,i){li.classList.toggle('cur',i===k-1)})}
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
+})();
+</script>
 </body></html>
