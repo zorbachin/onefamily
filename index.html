@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneFamily AI Curriculum</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="How Growth Element would consult, coach and teach AI at OneFamily: five stages, offered two ways.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zorbachin.github.io/onefamily-ai-curriculum/">
+<meta property="og:title" content="An AI curriculum for OneFamily">
+<meta property="og:description" content="Five stages, offered two ways: one-on-one with Marc, or across the organization.">
+<meta property="og:image" content="https://zorbachin.github.io/onefamily-ai-curriculum/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zorbachin.github.io/onefamily-ai-curriculum/og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: plain red masthead, then one 920px reading column: two tier cards, five numbered stages each split Marc / Organization */
+:root{--bg:#fbf8f5;--card:#ffffff;--fg:#1a1d22;--mut:#5c6370;--red:#c41230;--soft:#fbeceb;--line:#ebe3dc;--onred:#fff8f6;--ink:#15171b;
+ --display:Fraunces,Georgia,serif;--body:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121418;--card:#1b1f25;--fg:#ece8e3;--mut:#a3aab5;--red:#ff5a6a;--soft:#2b1b1e;--line:#2c3139;--onred:#fff8f6;--ink:#0b0c0e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121418;--card:#1b1f25;--fg:#ece8e3;--mut:#a3aab5;--red:#ff5a6a;--soft:#2b1b1e;--line:#2c3139;--onred:#fff8f6;--ink:#0b0c0e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+img{max-width:100%}
+.wrap{max-width:920px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+.kicker{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.mast{background:linear-gradient(90deg,#6e0818 0%,#a50f29 60%,#b3112c 100%);color:var(--onred);padding-block:28px 52px}
+.brands{display:flex;align-items:center;gap:14px}
+.brands .logo{height:38px;width:auto;display:block}
+.brands .x{opacity:.6}
+.ge{box-sizing:border-box;width:68px;height:68px;border:2px solid #fff;border-radius:7px;background:rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.ge b{font:600 28px/1 var(--body);letter-spacing:-.02em}
+.ge span{font-size:6.8px;margin-top:6px;white-space:nowrap}
+.mast h1{font-size:clamp(2rem,5.5vw,3.1rem);font-weight:700;margin:40px 0 14px}
+.mast p{margin:0;max-width:40em;font-size:1.1rem;opacity:.95}
+.mast .note{margin-top:14px;font-size:.92rem;opacity:.8}
+main{padding-block:8px 24px}
+section{padding-top:52px}
+h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:700;margin:.3em 0 .4em}
+.sub{color:var(--mut);max-width:42em;margin:0}
+.principle{margin-top:36px;border-left:4px solid var(--red);background:var(--card);border-radius:0 14px 14px 0;padding:20px 24px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principle h3{font-size:1.3rem;margin-bottom:6px}
+.principle p{margin:0;color:var(--mut)}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.tier.org{border-color:var(--red);box-shadow:inset 0 4px 0 var(--red)}
+.tier .tag{font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.tier h3{font-size:1.45rem}
+.tier ul{margin:0;padding-left:1.1em}
+.tier li{margin:.35em 0}
+.tier .end{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:.95rem}
+.tier .end b{color:var(--fg)}
+.stages{display:grid;gap:14px;margin-top:22px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:64px 1fr;gap:6px 18px}
+.num{font:700 2.3rem/1 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
+.stage h3{font-size:1.3rem;align-self:center}
+.stage .body{grid-column:2;min-width:0}
+.stage .body>p{margin:4px 0 14px;color:var(--mut);max-width:40em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.split div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.split h4{margin:0 0 4px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.split p{margin:0;font-size:.95rem}
+.stage .body>p.keep{max-width:none;color:var(--fg);margin:12px 0 0}
+.keep{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:600;font-size:.96rem}
+.keep span{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:2px}
+.path{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.path li{position:relative;min-width:0}
+.path li+li::before{content:"";position:absolute;top:23px;right:50%;width:100%;height:2px;background:var(--line)}
+.path li+li::before{z-index:0}
+.path a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--fg)}
+.path b{width:48px;height:48px;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center;font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;box-shadow:0 0 0 5px var(--bg);transition:transform .2s ease}
+.path a:hover b{transform:scale(1.08)}
+.path a:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:10px}
+.path span{font-size:.86rem;font-weight:600;text-align:center}
+.stage{position:relative;scroll-margin-top:16px}
+.ico{grid-column:1;grid-row:2;align-self:start;width:44px;height:44px;padding:9px;border-radius:12px;background:var(--soft);color:var(--red)}
+.tier{position:relative}
+.tico{position:absolute;top:20px;right:20px;width:42px;height:42px;padding:8px;border-radius:12px;background:var(--soft);color:var(--red)}
+@media (prefers-reduced-motion:reduce){.path b{transition:none}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.how h3{font-size:1.05rem;margin-bottom:6px}
+.how p{margin:0;color:var(--mut);font-size:.95rem}
+.next{margin-top:56px;background:var(--ink);color:#f6f1ec;border-radius:20px;padding:34px 30px}
+.next h2{margin-top:0;color:#f6f1ec}
+.next p{margin:0;max-width:40em;opacity:.9}
+footer{color:var(--mut);font-size:.86rem;padding-block:30px 52px;text-align:center}
+@media (max-width:700px){
+ .tiers,.split,.how{grid-template-columns:1fr}
+ .stage{grid-template-columns:1fr;padding:20px}
+ .stage .body{grid-column:1}
+ .ico{grid-column:auto;grid-row:auto;position:absolute;top:16px;right:16px;width:38px;height:38px;padding:8px}
+ .stage h3{padding-right:46px}
+ .path span{font-size:.7rem}.path b{width:40px;height:40px;font-size:.95rem}.path li+li::before{top:19px}
+ .brands .logo{height:26px}.ge{width:56px;height:56px}.ge b{font-size:22px}.ge span{font-size:5.6px;margin-top:5px}
+}
+</style></head><body>
+<header class="mast"><div class="wrap">
+<div class="brands"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAA4CAYAAADQHGKWAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAydpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDkuMS1jMDAxIDc5LjE0NjI4OTk3NzcsIDIwMjMvMDYvMjUtMjM6NTc6MTQgICAgICAgICI+IDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+IDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOnhtcE1NPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvbW0vIiB4bWxuczpzdFJlZj0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL3NUeXBlL1Jlc291cmNlUmVmIyIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjNGOTZCRTU5NzVGNjExRUU4ODZDQzEwMkU2MjJGRDZBIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjNGOTZCRTU4NzVGNjExRUU4ODZDQzEwMkU2MjJGRDZBIiB4bXA6Q3JlYXRvclRvb2w9IkFkb2JlIFBob3Rvc2hvcCAyMi41IChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkEwRjNFNjQzQjJDQzExRURCQzc3RjU2RjIzRkVDNjk2IiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOkEwRjNFNjQ0QjJDQzExRURCQzc3RjU2RjIzRkVDNjk2Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+srKAMwAAI3RJREFUeNrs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" alt="OneFamily" width="360" height="56"><span class="x">×</span><span class="ge"><b>Ge</b><span>Growth Element</span></span></div>
+<h1>An AI curriculum for OneFamily</h1>
+<p>How Growth Element would consult, coach and teach AI at OneFamily. Five stages, offered two ways: one-on-one with Marc, or across the organization.</p>
+<p class="note">This expands lane 04 of our proposal, AI consulting &amp; training.</p>
+</div></header>
+
+<main class="wrap">
+
+<div class="principle">
+<h3>Process first, AI second</h3>
+<p>We start by learning how the work gets done today, without AI. Then we decide together where AI belongs and where it does not. Tools and training come after that, so nobody learns a tool they have no use for.</p>
+</div>
+
+<section>
+<div class="kicker">Two ways to take it</div>
+<h2>Individual or organization</h2>
+<p class="sub">Both tiers follow the same five stages. The difference is who is in the room and how far the results reach.</p>
+<div class="tiers">
+<article class="tier">
+<svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20.5c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span class="tag">Tier 1 · Individual</span>
+<h3>One-on-one with Marc</h3>
+<ul>
+<li>Private coaching for Marc, built around his own work</li>
+<li>Sessions on video, and in person at OneFamily HQ when useful</li>
+<li>Questions answered between sessions</li>
+<li>A way to see it work before bringing in the team</li>
+</ul>
+<p class="end"><b>Ends with:</b> a personal toolkit, a prompt library, and a few workflows Marc runs himself.</p>
+</article>
+<article class="tier org">
+<svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.4 4.5 2.7 4.5 5.8"/></svg><span class="tag">Tier 2 · Organization</span>
+<h3>Across OneFamily</h3>
+<ul>
+<li>The same five stages, run with division heads and staff</li>
+<li>Workshops by role, in person in Jerusalem</li>
+<li>Coaching and follow-up on video</li>
+<li>Marc's one-on-one coaching is included</li>
+</ul>
+<p class="end"><b>Ends with:</b> process maps, a ranked list of AI opportunities, usage guidelines, prompt libraries by role, and workflows with named owners.</p>
+</article>
+</div>
+</section>
+
+<section>
+<div class="kicker">The curriculum</div>
+<h2>Five stages</h2>
+<p class="sub">Each stage ends with something written that OneFamily keeps. The pace is set together.</p>
+<ol class="path" aria-label="The five stages"><li><a href="#stage-1"><b>01</b><span>Processes</span></a></li><li><a href="#stage-2"><b>02</b><span>AI fit</span></a></li><li><a href="#stage-3"><b>03</b><span>Tools</span></a></li><li><a href="#stage-4"><b>04</b><span>Workshops</span></a></li><li><a href="#stage-5"><b>05</b><span>Workflows</span></a></li></ol>
+<div class="stages">
+
+<article class="stage" id="stage-1">
+<span class="num">01</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><h3>Know the processes, without AI</h3>
+<div class="body">
+<p>We sit with the people doing the work and write down how it gets done today: the steps, the tools, the handoffs, and where the time goes.</p>
+<div class="split">
+<div><h4>With Marc</h4><p>His own recurring work, mapped in one or two sessions.</p></div>
+<div><h4>With the organization</h4><p>A short interview with each division, and one process map per division.</p></div>
+</div>
+<p class="keep"><span>You keep</span>A plain-language map of how the work runs today.</p>
+</div></article>
+
+<article class="stage" id="stage-2">
+<span class="num">02</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/><path d="M10.5 7.5v6M7.5 10.5h6"/></svg><h3>Find what AI can improve</h3>
+<div class="body">
+<p>We go through the map and mark each process: faster with AI, better with AI, or best left to people. We weigh time saved against risk, with extra care for anything that touches families' stories and personal details.</p>
+<div class="split">
+<div><h4>With Marc</h4><p>Three to five places where AI can take work off his desk.</p></div>
+<div><h4>With the organization</h4><p>A ranked shortlist for each division, agreed with leadership.</p></div>
+</div>
+<p class="keep"><span>You keep</span>A ranked list of where to start, and what to leave alone.</p>
+</div></article>
+
+<article class="stage" id="stage-3">
+<span class="num">03</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg><h3>Understand the tools</h3>
+<div class="body">
+<p>What the main AI tools do well, where they fail, which one fits which job, and what should never be pasted into them.</p>
+<div class="split">
+<div><h4>With Marc</h4><p>His own toolkit, set up and working on his devices.</p></div>
+<div><h4>With the organization</h4><p>A recommended set of tools and a short usage guideline for staff.</p></div>
+</div>
+<p class="keep"><span>You keep</span>The right tools chosen, and clear rules for using them.</p>
+</div></article>
+
+<article class="stage" id="stage-4">
+<span class="num">04</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.4 4.5 2.7 4.5 5.8"/></svg><h3>Workshops for each role</h3>
+<div class="body">
+<p>Hands-on sessions built on each role's real tasks. People work on their own material and leave with prompts they wrote and tested.</p>
+<div class="split">
+<div><h4>With Marc</h4><p>Working sessions on his own tasks.</p></div>
+<div><h4>With the organization</h4><p>One workshop per role group, for example fundraising, communications and social media, program and regional coordinators, volunteer coordination, and administration. Groups are set after stage 1.</p></div>
+</div>
+<p class="keep"><span>You keep</span>A tested prompt library for each role.</p>
+</div></article>
+
+<article class="stage" id="stage-5">
+<span class="num">05</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h4a3 3 0 0 1 3 3 3 3 0 0 0 3 3M7 18h4a3 3 0 0 0 3-3"/></svg><h3>Turn the prompts into workflows</h3>
+<div class="body">
+<p>The prompts that proved useful become repeatable workflows: saved, documented, connected to the tools the team already uses, each with an owner.</p>
+<div class="split">
+<div><h4>With Marc</h4><p>A few personal workflows he runs himself.</p></div>
+<div><h4>With the organization</h4><p>Workflows for each division, a how-to guide for each one, and a handover so the skills stay in-house.</p></div>
+</div>
+<p class="keep"><span>You keep</span>Working workflows, and the know-how to build the next ones.</p>
+</div></article>
+
+</div>
+</section>
+
+<section>
+<div class="kicker">How we work</div>
+<h2>Hybrid, at your pace</h2>
+<div class="how">
+<div><h3>In person</h3><p>Workshops and process interviews at OneFamily HQ in Jerusalem.</p></div>
+<div><h3>On video</h3><p>Coaching, follow-up and questions between sessions.</p></div>
+<div><h3>Written down</h3><p>Every stage ends with a document OneFamily owns and can reuse.</p></div>
+</div>
+</section>
+
+<div class="next">
+<h2>Next step</h2>
+<p>Choose a starting point: Marc's one-on-one, or the full organization. Either way we begin with stage 1, and Tier 1 can grow into Tier 2 at any stage.</p>
+</div>
+
+<footer>Growth Element · Zorba Grashin &amp; Etan Efrati · Curriculum proposal for OneFamily, for discussion</footer>
+</main>
+</body></html>
